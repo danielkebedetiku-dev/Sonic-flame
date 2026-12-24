@@ -1,0 +1,25 @@
+name: Build Metal Sonic ROM
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build ROM with build.sh
+        run: |
+          chmod +x build.sh
+          ./build.sh
+          mv s2built.bin sonic.bin
+
+      - name: Upload Playable ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonic
+          path: sonic.bin
